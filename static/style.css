@@ -3,66 +3,67 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', Arial, sans-serif;
 }
 
 body {
-    background: #f5f8f3;
-    color: #263b2d;
+    font-family: Arial, sans-serif;
+    background: #dcecff;
+    color: #12345a;
+    transition: background 0.3s ease;
 }
 
-/* HEADER */
 header {
-    background: #174d32;
+    background: #06264a;
     color: white;
     text-align: center;
-    padding: 35px 15px;
+    padding: 25px;
+    border-bottom: 4px solid #1685ff;
 }
 
 header h1 {
-    font-size: 32px;
-    letter-spacing: 2px;
-    margin-bottom: 10px;
+    font-size: 30px;
+    margin-bottom: 8px;
 }
 
-header p {
-    color: #d7eadb;
-    font-size: 15px;
-}
-
-/* MAIN CONTAINER */
 .container {
-    width: 90%;
-    max-width: 1100px;
-    margin: 35px auto;
+    width: 92%;
+    max-width: 1200px;
+    margin: 25px auto;
 }
 
 /* SYSTEM STATUS */
+
 .status-card {
-    background: #ffffff;
-    padding: 28px;
+    background: #d9fbe5;
+    border: 2px solid #16a34a;
     border-radius: 14px;
+    padding: 22px;
+    text-align: center;
     margin-bottom: 25px;
-    border-left: 6px solid #29965a;
-    box-shadow: 0 4px 15px rgba(30, 70, 40, 0.08);
 }
 
 .status-card h2 {
-    margin-bottom: 15px;
-    color: #174d32;
-}
-
-.status-card h3 {
-    color: #29965a;
     margin-bottom: 12px;
 }
 
-.status-card p {
-    margin-top: 10px;
-    color: #53685a;
+.status-normal {
+    display: inline-block;
+    color: #087a35;
+    background: #bbf7d0;
+    padding: 10px 20px;
+    border-radius: 8px;
+}
+
+.status-hazard {
+    display: inline-block;
+    color: #b91c1c;
+    background: #fecaca;
+    padding: 10px 20px;
+    border-radius: 8px;
 }
 
 /* SENSOR GRID */
+
 .sensor-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -70,96 +71,95 @@ header p {
 }
 
 .sensor-card {
-    background: #ffffff;
-    padding: 32px 20px;
+    background: #eaf3ff;
+    border: 2px solid #1685ff;
     border-radius: 14px;
+    overflow: hidden;
     text-align: center;
-    box-shadow: 0 4px 15px rgba(30, 70, 40, 0.08);
-    border-bottom: 5px solid #29965a;
-    transition: transform 0.3s ease;
-}
-
-.sensor-card:hover {
-    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0, 65, 130, 0.15);
+    transition: all 0.3s ease;
 }
 
 .sensor-card h3 {
-    color: #55705c;
-    margin-bottom: 18px;
-    font-size: 18px;
+    background: #064da5;
+    color: white;
+    padding: 17px;
+    font-size: 21px;
 }
 
 .sensor-card p {
-    font-size: 32px;
+    color: #064da5;
+    font-size: 30px;
     font-weight: bold;
-    color: #174d32;
+    padding: 20px;
+}
+
+/* NORMAL SENSOR CARD */
+
+.sensor-normal {
+    background: #eaf3ff;
+    border-color: #1685ff;
+}
+
+.sensor-normal h3 {
+    background: #064da5;
+    color: white;
+}
+
+.sensor-normal p {
+    color: #064da5;
+}
+
+/* HAZARD SENSOR CARD */
+
+.sensor-hazard {
+    background: #fee2e2;
+    border: 2px solid #dc2626;
+    box-shadow: 0 4px 15px rgba(220, 38, 38, 0.2);
+}
+
+.sensor-hazard h3 {
+    background: #b91c1c;
+    color: white;
+}
+
+.sensor-hazard p {
+    color: #b91c1c;
 }
 
 /* ALERT SECTION */
+
 .alert-card {
-    background: #ffffff;
+    background: #eaf3ff;
+    border-left: 6px solid #1685ff;
+    border-radius: 12px;
+    padding: 22px;
     margin-top: 25px;
-    padding: 28px;
-    border-radius: 14px;
-    border-left: 6px solid #29965a;
-    box-shadow: 0 4px 15px rgba(30, 70, 40, 0.08);
+    text-align: center;
 }
 
 .alert-card h2 {
-    color: #174d32;
-    margin-bottom: 14px;
-}
-
-.alert-card p {
-    color: #53685a;
+    margin-bottom: 12px;
 }
 
 /* FOOTER */
+
 footer {
-    background: #174d32;
+    background: #06264a;
     color: white;
     text-align: center;
     padding: 20px;
-    margin-top: 45px;
+    margin-top: 30px;
 }
 
-/* RESPONSIVE DESIGN */
-@media (max-width: 600px) {
+/* MOBILE VIEW */
+
+@media (max-width: 650px) {
     .sensor-grid {
         grid-template-columns: 1fr;
     }
 
     header h1 {
-        font-size: 24px;
-    }
-
-    .container {
-        width: 94%;
-    }
-}
-
-/* LIVE SAFETY STATUS */
-
-.status-normal {
-    color: #168447 !important;
-    background: #e7f5e9;
-    padding: 10px 15px;
-    border-radius: 8px;
-}
-
-.status-hazard {
-    color: #c62828 !important;
-    background: #fde8e7;
-    padding: 10px 15px;
-    border-radius: 8px;
-    animation: hazardBlink 1s infinite alternate;
-}
-
-@keyframes hazardBlink {
-    from {
-        opacity: 1;
-    }
-    to {
-        opacity: 0.65;
+        font-size: 23px;
     }
 }
