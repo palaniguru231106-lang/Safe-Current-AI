@@ -9,38 +9,78 @@ async function updateDashboard() {
 
         const data = await response.json();
 
-        document.getElementById("temperature").textContent = data.temperature;
+        // DISPLAY SENSOR VALUES
+        const temperature = Number(data.temperature);
+        const gas = Number(data.gas);
+        const voltage = Number(data.voltage);
+        const current = Number(data.current);
+
+        document.getElementById("temperature").textContent =
+            temperature < 0 ? "Sensor Error" : temperature;
+
         document.getElementById("gas").textContent = data.gas;
         document.getElementById("voltage").textContent = data.voltage;
         document.getElementById("current").textContent = data.current;
 
-        document.getElementById("systemStatus").textContent = data.status;
         document.getElementById("relayStatus").textContent = data.relay;
         document.getElementById("lastUpdated").textContent = data.last_updated;
 
-        const alertMessage = document.getElementById("alertMessage");
+        // SENSOR HAZARD CONDITIONS
+        const temperatureHazard =
+            temperature < 0 || temperature >= 50;
+
+        const gasHazard =
+            gas >= 3800;
+
+        const voltageHazard =
+            voltage < 200 || voltage > 250;
+
+        const currentHazard =
+            current >= 15;
+
+        // UPDATE INDIVIDUAL SENSOR CARDS
+        function updateCard(cardId, isHazard) {
+            const card = document.getElementById(cardId);
+
+            card.classList.toggle("sensor-hazard", isHazard);
+            card.classList.toggle("sensor-normal", !isHazard);
+        }
+
+        updateCard("temperatureCard", temperatureHazard);
+        updateCard("gasCard", gasHazard);
+        updateCard("voltageCard", voltageHazard);
+        updateCard("currentCard", currentHazard);
+
+        // OVERALL SYSTEM STATUS
         const systemStatus = document.getElementById("systemStatus");
+        const alertMessage = document.getElementById("alertMessage");
 
-        if (String(data.status).toLowerCase() === "normal") {
-            alertMessage.textContent =
-                "All electrical parameters are within configured limits.";
-            alertMessage.style.color = "#29965a";
-            systemStatus.className = "status-normal";
+        const hazardDetected =
+            temperatureHazard ||
+            gasHazard ||
+            voltageHazard ||
+            currentHazard;
 
-        } else if (String(data.status).toLowerCase() === "hazard") {
-            alertMessage.textContent =
-                "Warning! Electrical hazard detected.";
-            alertMessage.style.color = "#dc2626";
+        if (hazardDetected) {
+            systemStatus.textContent = "HAZARD";
             systemStatus.className = "status-hazard";
 
-        } else {
-            systemStatus.className = "";
             alertMessage.textContent =
-                "Waiting for live sensor readings from ESP32.";
+                "Warning! Electrical hazard detected.";
+            alertMessage.style.color = "#b91c1c";
+
+        } else {
+            systemStatus.textContent = "NORMAL";
+            systemStatus.className = "status-normal";
+
+            alertMessage.textContent =
+                "All electrical parameters are within safe limits.";
+            alertMessage.style.color = "#087a35";
         }
 
     } catch (error) {
         console.error("Dashboard Error:", error);
+
         document.getElementById("alertMessage").textContent =
             "Backend connection unavailable.";
     }
