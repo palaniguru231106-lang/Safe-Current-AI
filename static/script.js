@@ -25,15 +25,16 @@ async function updateDashboard() {
             alertMessage.textContent =
                 "All electrical parameters are within configured limits.";
             alertMessage.style.color = "#29965a";
-            systemStatus.style.color = "#29965a";
+            systemStatus.className = "status-normal";
 
         } else if (String(data.status).toLowerCase() === "hazard") {
             alertMessage.textContent =
                 "Warning! Electrical hazard detected.";
             alertMessage.style.color = "#dc2626";
-            systemStatus.style.color = "#dc2626";
+            systemStatus.className = "status-hazard";
 
         } else {
+            systemStatus.className = "";
             alertMessage.textContent =
                 "Waiting for live sensor readings from ESP32.";
         }
